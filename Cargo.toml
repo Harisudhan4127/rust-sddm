@@ -1,0 +1,19 @@
+[package]
+name = "rust-sddm"
+version = "2.0.0"
+edition = "2021"
+authors = ["Harisudhan"]
+description = "Rust SDDM-style GTK4 login screen with live Wi-Fi, Ethernet, and Bluetooth connectivity checks (greetd IPC compatible)."
+
+[dependencies]
+anyhow = "1.0.104"
+gio = "0.22.8"
+glib = "0.22.8"
+gtk4 = { version = "0.11.4", features = ["v4_14"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
